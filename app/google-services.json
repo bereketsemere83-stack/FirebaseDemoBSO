@@ -1,0 +1,49 @@
+{
+  "project_info": {
+    "project_number": "862820072516",
+    "firebase_url": "https://fir-demobso28-default-rtdb.firebaseio.com",
+    "project_id": "fir-demobso28",
+    "storage_bucket": "fir-demobso28.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:862820072516:android:0facada60f1d3a2267d011",
+        "android_client_info": {
+          "package_name": "org.baltimorecityschools.filebasedemobso"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBAHM3iktfj3XsKqOdGPD8YmwekZZVFlhk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:862820072516:android:51c61cef6e3241eb67d011",
+        "android_client_info": {
+          "package_name": "org.baltimorecityschools.firebasedemobso"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBAHM3iktfj3XsKqOdGPD8YmwekZZVFlhk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
