@@ -5,34 +5,26 @@ import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
 import android.widget.Button;
+import android.widget.EditText;
 import android.widget.TextView;
 
-
-import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 
-
-import com.google.firebase.Firebase;
+import com.google.firebase.database.DataSnapshot;
+import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
-
-
-import java.util.HashMap;
+import com.google.firebase.database.ValueEventListener;
 
 
 public class MainActivity extends AppCompatActivity {
 
 
-
-
     TextView messageTV;
-    Button sendBTN, retrieveNTN;
+    Button sendBTN, retrieveBTN;
     FirebaseDatabase database;
     DatabaseReference myRef;
-
+    EditText nameET;
 
 
     @Override
@@ -43,22 +35,50 @@ public class MainActivity extends AppCompatActivity {
 
         messageTV = (TextView) findViewById(R.id.messageTV);
         sendBTN = (Button) findViewById(R.id.sendBTN);
-        retrieveNTN = (Button) findViewById(R.id.retrieveBTN);
-
-
+        retrieveBTN = (Button) findViewById(R.id.retrieveBTN);
+        nameET = (EditText) findViewById(R.id.nameET);
 
 
         sendBTN.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
 
-
                 database = FirebaseDatabase.getInstance();
                 myRef = database.getReference("message");
-                myRef.setValue("Hello, world!");
+                myRef.setValue("name");
             }
 
-
         });
+
+
+        retrieveBTN.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+
+                myRef.addValueEventListener(new ValueEventListener() {
+                    @Override
+                    public void onDataChange(DataSnapshot dataSnapshot) {
+
+                        String value = dataSnapshot.getValue(String.class);
+                        Log.d("Firebase", "Value is: " + value);
+                        messageTV.setText(value);
+                    }
+
+                    @Override
+                    public void onCancelled(DatabaseError error) {
+
+                        Log.w("Firebase", "Failed to read value.", error.toException());
+                    }
+                });
+            }
+        });
+
+
     }
+
 }
+
+
+
+
+
