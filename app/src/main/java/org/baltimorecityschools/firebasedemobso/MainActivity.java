@@ -44,8 +44,9 @@ public class MainActivity extends AppCompatActivity {
             public void onClick(View v) {
 
                 database = FirebaseDatabase.getInstance();
-                myRef = database.getReference("message");
-                myRef.setValue("name");
+                String name = nameET.getText().toString();
+                myRef = database.getReference("name");
+                myRef.setValue(name);
             }
 
         });
